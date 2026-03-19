@@ -107,6 +107,25 @@ yolo-cvat deploy --model best.pt
 
 This creates a serverless function that appears in CVAT under **Actions > Automatic annotation**.
 
+## Dataset Converter
+
+Need to import an existing YOLO dataset into CVAT? Use [dataset-converter](https://github.com/MacroMan5/dataset-converter) to convert between formats:
+
+```bash
+pip install dataset-converter
+
+# Convert YOLO dataset to CVAT import format
+dataset-converter --cli -i path/to/dataset -f cvat
+
+# With explicit class names
+dataset-converter --cli -i path/to/dataset -f cvat -c dog cat bird
+
+# Convert to Roboflow format
+dataset-converter --cli -i path/to/dataset -f roboflow -c head player
+```
+
+Supports YOLO → CVAT (Darknet YOLO 1.1), Roboflow, and YOLO train/val split formats. Also has a GUI mode — just run `dataset-converter` with no arguments.
+
 ## Built-in AI Models
 
 CVAT ships with auto-annotation functions in its `ai-models/` directory (part of the official repo):
