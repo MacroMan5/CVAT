@@ -1,0 +1,34 @@
+services:
+  # Enable CVAT serverless (Nuclio) so "Actions -> Automatic annotation" works.
+  nuclio:
+    container_name: nuclio
+    image: cvat/nuclio-dashboard:1.13.0-docker29
+    build:
+      context: .
+      dockerfile: dockerfiles/nuclio-dashboard.Dockerfile
+    restart: always
+    networks:
+      - cvat
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      no_proxy: ${no_proxy:-}
+      NUCLIO_CHECK_FUNCTION_CONTAINERS_HEALTHINESS: 'true'
+      NUCLIO_DASHBOARD_DEFAULT_FUNCTION_MOUNT_MODE: 'volume'
+    ports:
+      - '8070:8070'
+    logging:
+      driver: "json-file"
+      options:
+        max-size: 100m
+        max-file: "3"
+
+  cvat_server:
+    environment:
+      CVAT_SERVERLESS: 1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  cvat_worker_annotation:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
